@@ -1,0 +1,13 @@
+# Tool settings only: this is an app that runs in Docker, not a package to install.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "BLE001", "S110", "S112"]

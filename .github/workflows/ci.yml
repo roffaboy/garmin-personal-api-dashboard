@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: python -m pytest -q
+      - name: The compose file is valid
+        run: |
+          cp .env.example .env
+          sed -i 's/^GARMIN_PERSONAL_API_KEY=$/GARMIN_PERSONAL_API_KEY=x/; s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=x/; s/^GRAFANA_ADMIN_PASSWORD=$/GRAFANA_ADMIN_PASSWORD=x/' .env
+          docker compose --profile grafana config -q
+      - name: The dashboard is valid JSON
+        run: python -m json.tool grafana/dashboards/garmin.json > /dev/null

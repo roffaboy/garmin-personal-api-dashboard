@@ -1,0 +1,53 @@
+# Postgres and the sync. Add `--profile grafana` for a Grafana with the dashboard already in it.
+name: garmin-personal-api-sync
+
+services:
+  db:
+    image: postgres:17.12
+    environment:
+      POSTGRES_USER: garmin
+      POSTGRES_DB: garmin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "garmin", "-d", "garmin"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  sync:
+    build: .
+    read_only: true
+    environment:
+      GARMIN_PERSONAL_API_KEY: ${GARMIN_PERSONAL_API_KEY:?set GARMIN_PERSONAL_API_KEY in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      GARMIN_DB_HOST: db
+      GARMIN_SYNC_INTERVAL: ${GARMIN_SYNC_INTERVAL:-3600}
+      GARMIN_HISTORY_DAYS: ${GARMIN_HISTORY_DAYS:-1825}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  grafana:
+    profiles: [grafana]
+    image: grafana/grafana:13.4.0
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env}
+      GARMIN_DB_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  grafana-data:

@@ -1,0 +1,1684 @@
+{
+  "uid": "garmin-activities",
+  "title": "Garmin",
+  "tags": [
+    "garmin"
+  ],
+  "schemaVersion": 41,
+  "version": 3,
+  "editable": true,
+  "refresh": "",
+  "timezone": "browser",
+  "time": {
+    "from": "now-1y",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "type",
+        "label": "Activity type",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "garmin-pg"
+        },
+        "query": "SELECT DISTINCT type FROM activities WHERE type IS NOT NULL ORDER BY 1",
+        "definition": "SELECT DISTINCT type FROM activities WHERE type IS NOT NULL ORDER BY 1",
+        "multi": true,
+        "includeAll": false,
+        "refresh": 1,
+        "current": {
+          "text": [
+            "running"
+          ],
+          "value": [
+            "running"
+          ]
+        },
+        "hide": 0
+      },
+      {
+        "name": "tz",
+        "label": "Time zone (sleep times)",
+        "type": "textbox",
+        "query": "Europe/Amsterdam",
+        "current": {
+          "text": "Europe/Amsterdam",
+          "value": "Europe/Amsterdam"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "Europe/Amsterdam",
+            "value": "Europe/Amsterdam"
+          }
+        ],
+        "hide": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Overview, all activities",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Activities",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) AS activities FROM activities WHERE $__timeFilter(started)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Distance",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 1,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "lengthkm",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COALESCE(sum(distance_m), 0) / 1000 AS km FROM activities WHERE $__timeFilter(started)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Time",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "h",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COALESCE(sum(duration_s), 0) / 3600.0 AS hours FROM activities WHERE $__timeFilter(started)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Ascent",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 1,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "lengthm",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COALESCE(sum(elevation_gain_m), 0) AS metres FROM activities WHERE $__timeFilter(started)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Kilometres per month, by type",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": 0,
+            "lineWidth": 1,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          },
+          "unit": "lengthkm"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('month', started_local) AS time, type AS metric, sum(distance_m) / 1000 AS km FROM activities WHERE $__timeFilter(started) AND distance_m > 0 GROUP BY 1, 2 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Hours per month, by type",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": 0,
+            "lineWidth": 1,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          },
+          "unit": "h"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('month', started_local) AS time, type AS metric, sum(duration_s) / 3600.0 AS hours FROM activities WHERE $__timeFilter(started) GROUP BY 1, 2 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Ascent per month (m)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": 0,
+            "lineWidth": 1
+          },
+          "unit": "lengthm"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('month', started_local) AS time, sum(elevation_gain_m) AS ascent FROM activities WHERE $__timeFilter(started) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Calories per month",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": 0,
+            "lineWidth": 1
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('month', started_local) AS time, sum(calories) AS calories FROM activities WHERE $__timeFilter(started) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Kilometres per month, per year (activities of the chosen type)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "cellOptions": {
+              "type": "color-background",
+              "mode": "gradient"
+            }
+          },
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "min": 0,
+          "unit": "none",
+          "noValue": ""
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT extract(year FROM started_local)::int::text AS year, round((sum(distance_m) FILTER (WHERE extract(month FROM started_local) = 1) / 1000)::numeric) AS \"Jan\", round((sum(distance_m) FILTER (WHERE extract(month FROM started_local) = 2) / 1000)::numeric) AS \"Feb\", round((sum(distance_m) FILTER (WHERE extract(month FROM started_local) = 3) / 1000)::numeric) AS \"Mar\", round((sum(distance_m) FILTER (WHERE extract(month FROM started_local) = 4) / 1000)::numeric) AS \"Apr\", round((sum(distance_m) FILTER (WHERE extract(month FROM started_local) = 5) / 1000)::numeric) AS \"May\", round((sum(distance_m) FILTER (WHERE extract(month FROM started_local) = 6) / 1000)::numeric) AS \"Jun\", round((sum(distance_m) FILTER (WHERE extract(month FROM started_local) = 7) / 1000)::numeric) AS \"Jul\", round((sum(distance_m) FILTER (WHERE extract(month FROM started_local) = 8) / 1000)::numeric) AS \"Aug\", round((sum(distance_m) FILTER (WHERE extract(month FROM started_local) = 9) / 1000)::numeric) AS \"Sep\", round((sum(distance_m) FILTER (WHERE extract(month FROM started_local) = 10) / 1000)::numeric) AS \"Oct\", round((sum(distance_m) FILTER (WHERE extract(month FROM started_local) = 11) / 1000)::numeric) AS \"Nov\", round((sum(distance_m) FILTER (WHERE extract(month FROM started_local) = 12) / 1000)::numeric) AS \"Dec\", round((sum(distance_m) / 1000)::numeric) AS total FROM activities WHERE type IN ($type) AND $__timeFilter(started) GROUP BY 1 ORDER BY 1 DESC"
+        }
+      ],
+      "description": "Follows the activity type filter at the top. The colour runs from low to high km."
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Running (follows the activity type filter)",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 12,
+      "type": "stat",
+      "title": "Distance",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "lengthkm",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COALESCE(sum(distance_m), 0) / 1000 AS km FROM activities WHERE type IN ($type) AND $__timeFilter(started)"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "stat",
+      "title": "Activities",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 28,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) AS activities FROM activities WHERE type IN ($type) AND $__timeFilter(started)"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "stat",
+      "title": "Average heart rate",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 28,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT sum(avg_hr * duration_s) / NULLIF(sum(duration_s) FILTER (WHERE avg_hr > 0), 0) AS bpm FROM activities WHERE type IN ($type) AND $__timeFilter(started)"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "type": "stat",
+      "title": "Average pace (min/km)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 28,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT sum(duration_s) / 60.0 / NULLIF(sum(distance_m) / 1000.0, 0) AS \"min/km\" FROM activities WHERE type IN ($type) AND $__timeFilter(started)"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "Kilometres per month",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": 0,
+            "lineWidth": 1
+          },
+          "unit": "lengthkm"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('month', started_local) AS time, sum(distance_m) / 1000 AS km FROM activities WHERE type IN ($type) AND $__timeFilter(started) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "type": "timeseries",
+      "title": "Kilometres per week",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": 0,
+            "lineWidth": 1
+          },
+          "unit": "lengthkm"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('week', started_local) AS time, sum(distance_m) / 1000 AS km FROM activities WHERE type IN ($type) AND $__timeFilter(started) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "type": "timeseries",
+      "title": "Average pace per month (min/km)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 8,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "pointSize": 6,
+            "spanNulls": true
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('month', started_local) AS time, sum(duration_s) / 60.0 / NULLIF(sum(distance_m) / 1000.0, 0) AS \"min/km\" FROM activities WHERE type IN ($type) AND $__timeFilter(started) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "type": "timeseries",
+      "title": "Heart rate per month",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 40,
+        "w": 8,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "pointSize": 6,
+            "spanNulls": true
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('month', started_local) AS time, sum(avg_hr * duration_s) / NULLIF(sum(duration_s) FILTER (WHERE avg_hr > 0), 0) AS average, max(max_hr) AS maximum FROM activities WHERE type IN ($type) AND $__timeFilter(started) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "type": "timeseries",
+      "title": "VO2max per month (Garmin's estimate)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 40,
+        "w": 8,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "pointSize": 6,
+            "spanNulls": true
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('month', started_local) AS time, avg(vo2max) AS vo2max FROM activities WHERE vo2max > 0 AND type IN ($type) AND $__timeFilter(started) GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "description": "The VO2max Garmin stores with each activity, averaged per month. Only activities that have one count."
+    },
+    {
+      "id": 21,
+      "type": "xychart",
+      "title": "Pace against heart rate (per activity)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 48,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT avg_hr, 1000.0 / avg_speed_ms / 60.0 AS pace_min_km FROM activities WHERE avg_speed_ms > 0 AND avg_hr IS NOT NULL AND type IN ($type) AND $__timeFilter(started)"
+        }
+      ],
+      "options": {
+        "seriesMapping": "manual",
+        "series": [
+          {
+            "x": "avg_hr",
+            "y": "pace_min_km",
+            "name": "activities"
+          }
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "barchart",
+      "title": "How far the activities are",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 48,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT band, count(*) AS activities FROM (SELECT CASE WHEN distance_m < 5000 THEN '1: under 5 km' WHEN distance_m < 10000 THEN '2: 5 to 10 km' WHEN distance_m < 15000 THEN '3: 10 to 15 km' WHEN distance_m < 21097 THEN '4: 15 km to half' ELSE '5: half or longer' END AS band FROM activities WHERE distance_m > 0 AND type IN ($type) AND $__timeFilter(started)) b GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "options": {
+        "xField": "band",
+        "legend": {
+          "showLegend": false
+        }
+      }
+    },
+    {
+      "id": 23,
+      "type": "table",
+      "title": "Fastest, 5 km or longer",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 57,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT started AS \"when\", name, round((distance_m / 1000)::numeric, 2) AS km, to_char(make_interval(secs => round(1000.0 / avg_speed_ms)), 'MI:SS') AS \"min/km\", round(avg_hr::numeric) AS avg_hr FROM activities WHERE avg_speed_ms > 0 AND distance_m >= 5000 AND type IN ($type) AND $__timeFilter(started) ORDER BY avg_speed_ms DESC LIMIT 10"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "type": "table",
+      "title": "Longest",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 57,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT started AS \"when\", name, round((distance_m / 1000)::numeric, 2) AS km, to_char(make_interval(secs => duration_s), 'HH24:MI:SS') AS duration, to_char(make_interval(secs => round(1000.0 / NULLIF(avg_speed_ms, 0))), 'MI:SS') AS \"min/km\" FROM activities WHERE distance_m > 0 AND type IN ($type) AND $__timeFilter(started) ORDER BY distance_m DESC LIMIT 10"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "type": "table",
+      "title": "Monthly overview",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 66,
+        "w": 24,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT to_char(date_trunc('month', started_local), 'YYYY-MM') AS month, count(*) AS activities, round((sum(duration_s) / 3600.0)::numeric, 1) AS hours,\n  round((sum(distance_m) / 1000)::numeric, 1) AS km, round((sum(duration_s) / 60.0 / NULLIF(sum(distance_m) / 1000.0, 0))::numeric, 2) AS \"min/km\",\n  round((sum(avg_hr * duration_s) / NULLIF(sum(duration_s) FILTER (WHERE avg_hr > 0), 0))::numeric) AS avg_hr, max(max_hr) AS max_hr, round(sum(elevation_gain_m)::numeric) AS ascent\nFROM activities WHERE type IN ($type) AND $__timeFilter(started) GROUP BY 1 ORDER BY 1 DESC"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "type": "table",
+      "title": "Activities",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 76,
+        "w": 24,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT started AS \"when\", name, type, round((distance_m / 1000)::numeric, 2) AS km, round((duration_s / 60)::numeric, 1) AS minutes, round(avg_hr::numeric) AS avg_hr, to_char(make_interval(secs => round(1000.0 / NULLIF(avg_speed_ms, 0))), 'MI:SS') AS \"min/km\", round(elevation_gain_m::numeric) AS ascent FROM activities WHERE type IN ($type) AND $__timeFilter(started) ORDER BY started DESC"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "type": "row",
+      "title": "Sleep",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 86,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 28,
+      "type": "stat",
+      "title": "Average sleep (hours)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 87,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT avg(sleep_s) / 3600.0 AS hours FROM sleep WHERE sleep_s > 0 AND $__timeFilter(day)"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "type": "stat",
+      "title": "Deep sleep (%)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 87,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT 100.0 * sum(deep_s) / NULLIF(sum(sleep_s), 0) AS deep FROM sleep WHERE sleep_s > 0 AND $__timeFilter(day)"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "type": "stat",
+      "title": "REM sleep (%)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 87,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT 100.0 * sum(rem_s) / NULLIF(sum(sleep_s), 0) AS rem FROM sleep WHERE sleep_s > 0 AND $__timeFilter(day)"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "type": "stat",
+      "title": "Nights tracked",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 87,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) AS nights FROM sleep WHERE sleep_s > 0 AND $__timeFilter(day)"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "type": "timeseries",
+      "title": "Sleep per night (hours)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 91,
+        "w": 24,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": 0,
+            "lineWidth": 1,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "deep"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "dark-blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "light"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "light-blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rem"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "awake"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT day::timestamp AS time, deep_s / 3600.0 AS deep, light_s / 3600.0 AS light, rem_s / 3600.0 AS rem, awake_s / 3600.0 AS awake FROM sleep WHERE sleep_s > 0 AND $__timeFilter(day) ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "type": "timeseries",
+      "title": "Average sleep per month (hours)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 100,
+        "w": 8,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": 0,
+            "lineWidth": 1
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('month', day)::timestamp AS time, avg(sleep_s) / 3600.0 AS hours FROM sleep WHERE sleep_s > 0 AND $__timeFilter(day) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "type": "barchart",
+      "title": "Average sleep per weekday (hours)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 100,
+        "w": 8,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT to_char(day, 'ID') || ' ' || to_char(day, 'Dy') AS weekday, avg(sleep_s) / 3600.0 AS hours FROM sleep WHERE sleep_s > 0 AND $__timeFilter(day) GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "options": {
+        "xField": "weekday",
+        "legend": {
+          "showLegend": false
+        }
+      }
+    },
+    {
+      "id": 35,
+      "type": "timeseries",
+      "title": "Bedtime and wake-up time per week",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 100,
+        "w": 8,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "pointSize": 6,
+            "spanNulls": true
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('week', day)::timestamp AS time, avg(CASE WHEN extract(epoch FROM (fell_asleep AT TIME ZONE '$tz')::time) / 3600.0 < 12 THEN extract(epoch FROM (fell_asleep AT TIME ZONE '$tz')::time) / 3600.0 + 24 ELSE extract(epoch FROM (fell_asleep AT TIME ZONE '$tz')::time) / 3600.0 END) AS bedtime, avg(extract(epoch FROM (woke_up AT TIME ZONE '$tz')::time) / 3600.0) AS wake_up FROM sleep WHERE sleep_s > 0 AND $__timeFilter(day) GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "description": "Hours on the clock in the time zone variable at the top; a bedtime above 24 is after midnight."
+    },
+    {
+      "id": 36,
+      "type": "row",
+      "title": "Steps",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 108,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 37,
+      "type": "stat",
+      "title": "Average steps per day",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 109,
+        "w": 8,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT avg(steps) AS steps FROM daily_steps WHERE steps > 0 AND $__timeFilter(day)"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "type": "stat",
+      "title": "Days the goal was reached (%)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 109,
+        "w": 8,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT 100.0 * count(*) FILTER (WHERE steps >= step_goal) / NULLIF(count(*), 0) AS pct FROM daily_steps WHERE steps > 0 AND $__timeFilter(day)"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "type": "stat",
+      "title": "Total steps",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 109,
+        "w": 8,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT sum(steps) AS steps FROM daily_steps WHERE $__timeFilter(day)"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "type": "timeseries",
+      "title": "Steps per day",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 113,
+        "w": 16,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": 0,
+            "lineWidth": 1
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "goal"
+            },
+            "properties": [
+              {
+                "id": "custom.drawStyle",
+                "value": "line"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    10,
+                    10
+                  ]
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT day::timestamp AS time, steps, step_goal AS goal FROM daily_steps WHERE steps > 0 AND $__timeFilter(day) ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "type": "timeseries",
+      "title": "Average steps per month",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 113,
+        "w": 8,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "barAlignment": 0,
+            "lineWidth": 1
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('month', day)::timestamp AS time, avg(steps) AS steps FROM daily_steps WHERE steps > 0 AND $__timeFilter(day) GROUP BY 1 ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "type": "row",
+      "title": "Weight",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 122,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 43,
+      "type": "timeseries",
+      "title": "Weight (kg)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 123,
+        "w": 16,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "points",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "pointSize": 6,
+            "spanNulls": true
+          },
+          "unit": "masskg"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT day::timestamp AS time, weight_kg FROM weight WHERE $__timeFilter(day) ORDER BY 1"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "type": "table",
+      "title": "Measurements",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 123,
+        "w": 8,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT day, round(weight_kg::numeric, 1) AS kg FROM weight WHERE $__timeFilter(day) ORDER BY day DESC"
+        }
+      ]
+    }
+  ]
+}

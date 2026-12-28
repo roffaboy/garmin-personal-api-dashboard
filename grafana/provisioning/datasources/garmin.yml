@@ -1,0 +1,15 @@
+apiVersion: 1
+datasources:
+  - name: garmin
+    uid: garmin-pg   # keep: the dashboard refers to the datasource by this uid
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: db:5432   # change this when your Grafana is not in the same compose project
+    user: grafana_ro   # read-only; the sync creates it with the same password as POSTGRES_PASSWORD
+    jsonData:
+      database: garmin
+      sslmode: disable
+      postgresVersion: 1700
+      timescaledb: false
+    secureJsonData:
+      password: $__env{GARMIN_DB_PASSWORD}
