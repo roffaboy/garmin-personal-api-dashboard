@@ -1,0 +1,36 @@
+name: Something does not work
+description: The sync fails, a table stays empty, or a dashboard panel shows the wrong thing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste your API key, `.env`, or anything from the `raw` column of `activities`.** The raw JSON
+        holds your name, profile picture links and the start and end coordinates of your activities. Replace
+        secrets with `xxx` and leave out places.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release, or the commit (`git log -1 --oneline`).
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part
+      options: [The sync, The dashboard, The compose file, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect
+      description: For the sync, the lines of `docker compose logs sync`. For a panel, its title and what it shows.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: How you run it
+      placeholder: The compose file as it is, my own Grafana, a homelab setup, ...
