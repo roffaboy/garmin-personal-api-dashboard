@@ -16,6 +16,12 @@ It fetches four datasets:
 The dashboard shows distance, time and ascent per month, kilometres per month per year, pace, heart
 rate, VO2max, pace against heart rate, the fastest and longest activities, sleep, steps and weight.
 
+![Overview of all activities](docs/screenshots/overview.png)
+![Running](docs/screenshots/running.png)
+![Sleep, steps and weight](docs/screenshots/health.png)
+
+The screenshots show made-up data (`docs/demo-data.sql`), not a real account.
+
 > Not affiliated with or endorsed by Garmin. This uses the public Personal API for your own data, for
 > personal, non-commercial use, under Garmin's terms.
 
@@ -39,6 +45,19 @@ You need Docker with the Compose plugin.
    minutes. Follow it with `docker compose logs -f sync`.
 4. Open http://localhost:3000 (`GRAFANA_PORT`; only reachable from the same machine), log in as `admin`
    with `GRAFANA_ADMIN_PASSWORD`, and open the dashboard "Garmin".
+
+## Try it without a Garmin account
+
+Start the stack with any key (the sync then logs that the key is rejected), load the made-up data and
+look around:
+
+```bash
+docker compose --profile grafana up -d --build
+docker compose exec -T db psql -U garmin -d garmin < docs/demo-data.sql
+```
+
+Real data replaces it: the sync overwrites rows with the same id and day, but leaves the rest, so
+start from an empty database (`docker compose down -v`) when you switch to your key.
 
 ## Using your own Grafana
 
@@ -82,6 +101,7 @@ garmin_sync.py            the sync (standard library plus psycopg)
 tests/                    unit tests
 Dockerfile, docker-compose.yml, .env.example
 grafana/                  the dashboard and the provisioning files
+docs/                     screenshots and demo-data.sql (made-up data)
 .github/workflows/        CI, and the image build on a version tag
 pyproject.toml            ruff and pytest settings
 ```

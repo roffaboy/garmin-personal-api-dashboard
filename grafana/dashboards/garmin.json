@@ -87,7 +87,17 @@
         "h": 4
       },
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
         "overrides": []
       },
       "targets": [
@@ -120,8 +130,17 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "lengthkm",
-          "decimals": 0
+          "unit": "suffix: km",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -155,8 +174,17 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "h",
-          "decimals": 0
+          "unit": "suffix: h",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -190,8 +218,17 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "lengthm",
-          "decimals": 0
+          "unit": "suffix: m",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -235,7 +272,8 @@
               "group": "A"
             }
           },
-          "unit": "lengthkm"
+          "min": 0,
+          "unit": "suffix: km"
         },
         "overrides": []
       },
@@ -279,7 +317,8 @@
               "group": "A"
             }
           },
-          "unit": "h"
+          "min": 0,
+          "unit": "suffix: h"
         },
         "overrides": []
       },
@@ -319,7 +358,8 @@
             "barAlignment": 0,
             "lineWidth": 1
           },
-          "unit": "lengthm"
+          "min": 0,
+          "unit": "suffix: m"
         },
         "overrides": []
       },
@@ -359,6 +399,7 @@
             "barAlignment": 0,
             "lineWidth": 1
           },
+          "min": 0,
           "unit": "none"
         },
         "overrides": []
@@ -389,7 +430,7 @@
         "x": 0,
         "y": 21,
         "w": 24,
-        "h": 6
+        "h": 7
       },
       "fieldConfig": {
         "defaults": {
@@ -397,7 +438,8 @@
             "cellOptions": {
               "type": "color-background",
               "mode": "gradient"
-            }
+            },
+            "minWidth": 40
           },
           "color": {
             "mode": "continuous-GrYlRd"
@@ -406,7 +448,44 @@
           "unit": "none",
           "noValue": ""
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "year"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "total"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 70
+              }
+            ]
+          }
+        ]
       },
       "targets": [
         {
@@ -430,7 +509,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 27,
+        "y": 28,
         "w": 24,
         "h": 1
       },
@@ -446,14 +525,23 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 28,
+        "y": 29,
         "w": 6,
         "h": 4
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "lengthkm",
-          "decimals": 0
+          "unit": "suffix: km",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -481,12 +569,22 @@
       },
       "gridPos": {
         "x": 6,
-        "y": 28,
+        "y": 29,
         "w": 6,
         "h": 4
       },
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
         "overrides": []
       },
       "targets": [
@@ -513,14 +611,23 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 28,
+        "y": 29,
         "w": 6,
         "h": 4
       },
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "decimals": 0
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -548,14 +655,23 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 28,
+        "y": 29,
         "w": 6,
         "h": 4
       },
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "decimals": 2
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -583,7 +699,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 32,
+        "y": 33,
         "w": 12,
         "h": 8
       },
@@ -595,7 +711,8 @@
             "barAlignment": 0,
             "lineWidth": 1
           },
-          "unit": "lengthkm"
+          "min": 0,
+          "unit": "suffix: km"
         },
         "overrides": []
       },
@@ -623,7 +740,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 32,
+        "y": 33,
         "w": 12,
         "h": 8
       },
@@ -635,7 +752,8 @@
             "barAlignment": 0,
             "lineWidth": 1
           },
-          "unit": "lengthkm"
+          "min": 0,
+          "unit": "suffix: km"
         },
         "overrides": []
       },
@@ -663,7 +781,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 40,
+        "y": 41,
         "w": 8,
         "h": 8
       },
@@ -704,7 +822,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 40,
+        "y": 41,
         "w": 8,
         "h": 8
       },
@@ -745,7 +863,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 40,
+        "y": 41,
         "w": 8,
         "h": 8
       },
@@ -787,7 +905,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 48,
+        "y": 49,
         "w": 12,
         "h": 9
       },
@@ -829,7 +947,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 48,
+        "y": 49,
         "w": 12,
         "h": 9
       },
@@ -847,7 +965,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT band, count(*) AS activities FROM (SELECT CASE WHEN distance_m < 5000 THEN '1: under 5 km' WHEN distance_m < 10000 THEN '2: 5 to 10 km' WHEN distance_m < 15000 THEN '3: 10 to 15 km' WHEN distance_m < 21097 THEN '4: 15 km to half' ELSE '5: half or longer' END AS band FROM activities WHERE distance_m > 0 AND type IN ($type) AND $__timeFilter(started)) b GROUP BY 1 ORDER BY 1"
+          "rawSql": "SELECT band, count(*) AS activities FROM (SELECT CASE WHEN distance_m < 5000 THEN 1 WHEN distance_m < 10000 THEN 2 WHEN distance_m < 15000 THEN 3 WHEN distance_m < 21097 THEN 4 ELSE 5 END AS ord, CASE WHEN distance_m < 5000 THEN 'under 5 km' WHEN distance_m < 10000 THEN '5 to 10 km' WHEN distance_m < 15000 THEN '10 to 15 km' WHEN distance_m < 21097 THEN '15 km to half' ELSE 'half or longer' END AS band FROM activities WHERE distance_m > 0 AND type IN ($type) AND $__timeFilter(started)) b GROUP BY ord, band ORDER BY ord"
         }
       ],
       "options": {
@@ -867,7 +985,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 57,
+        "y": 58,
         "w": 12,
         "h": 9
       },
@@ -899,7 +1017,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 57,
+        "y": 58,
         "w": 12,
         "h": 9
       },
@@ -931,7 +1049,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 66,
+        "y": 67,
         "w": 24,
         "h": 10
       },
@@ -963,7 +1081,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 76,
+        "y": 77,
         "w": 24,
         "h": 10
       },
@@ -992,7 +1110,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 86,
+        "y": 87,
         "w": 24,
         "h": 1
       },
@@ -1008,14 +1126,23 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 87,
+        "y": 88,
         "w": 6,
         "h": 4
       },
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "decimals": 1
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -1043,14 +1170,23 @@
       },
       "gridPos": {
         "x": 6,
-        "y": 87,
+        "y": 88,
         "w": 6,
         "h": 4
       },
       "fieldConfig": {
         "defaults": {
           "unit": "percent",
-          "decimals": 0
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -1078,14 +1214,23 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 87,
+        "y": 88,
         "w": 6,
         "h": 4
       },
       "fieldConfig": {
         "defaults": {
           "unit": "percent",
-          "decimals": 0
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -1113,12 +1258,22 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 87,
+        "y": 88,
         "w": 6,
         "h": 4
       },
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
         "overrides": []
       },
       "targets": [
@@ -1145,7 +1300,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 91,
+        "y": 92,
         "w": 24,
         "h": 9
       },
@@ -1161,6 +1316,7 @@
               "group": "A"
             }
           },
+          "min": 0,
           "unit": "none"
         },
         "overrides": [
@@ -1250,7 +1406,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 100,
+        "y": 101,
         "w": 8,
         "h": 8
       },
@@ -1262,6 +1418,7 @@
             "barAlignment": 0,
             "lineWidth": 1
           },
+          "min": 0,
           "unit": "none"
         },
         "overrides": []
@@ -1290,7 +1447,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 100,
+        "y": 101,
         "w": 8,
         "h": 8
       },
@@ -1330,7 +1487,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 100,
+        "y": 101,
         "w": 8,
         "h": 8
       },
@@ -1369,7 +1526,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 108,
+        "y": 109,
         "w": 24,
         "h": 1
       },
@@ -1385,14 +1542,23 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 109,
+        "y": 110,
         "w": 8,
         "h": 4
       },
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "decimals": 0
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -1420,14 +1586,23 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 109,
+        "y": 110,
         "w": 8,
         "h": 4
       },
       "fieldConfig": {
         "defaults": {
           "unit": "percent",
-          "decimals": 0
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -1455,14 +1630,23 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 109,
+        "y": 110,
         "w": 8,
         "h": 4
       },
       "fieldConfig": {
         "defaults": {
           "unit": "none",
-          "decimals": 0
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -1490,7 +1674,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 113,
+        "y": 114,
         "w": 16,
         "h": 9
       },
@@ -1502,6 +1686,7 @@
             "barAlignment": 0,
             "lineWidth": 1
           },
+          "min": 0,
           "unit": "none"
         },
         "overrides": [
@@ -1564,7 +1749,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 113,
+        "y": 114,
         "w": 8,
         "h": 9
       },
@@ -1576,6 +1761,7 @@
             "barAlignment": 0,
             "lineWidth": 1
           },
+          "min": 0,
           "unit": "none"
         },
         "overrides": []
@@ -1601,7 +1787,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 122,
+        "y": 123,
         "w": 24,
         "h": 1
       },
@@ -1617,7 +1803,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 123,
+        "y": 124,
         "w": 16,
         "h": 8
       },
@@ -1658,7 +1844,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 123,
+        "y": 124,
         "w": 8,
         "h": 8
       },
@@ -1676,7 +1862,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT day, round(weight_kg::numeric, 1) AS kg FROM weight WHERE $__timeFilter(day) ORDER BY day DESC"
+          "rawSql": "SELECT to_char(day, 'YYYY-MM-DD') AS day, round(weight_kg::numeric, 1) AS kg FROM weight WHERE $__timeFilter(day) ORDER BY weight.day DESC"
         }
       ]
     }
