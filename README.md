@@ -1,8 +1,8 @@
-# garmin-personal-api-sync
+# garmin-personal-api-dashboard
 
-Copies your Garmin Connect data into your own PostgreSQL with Garmin's official **Personal API**, and
-comes with a Grafana dashboard for it. No login, no password and no MFA on the server: just an API key
-that you make yourself and that is read-only.
+A Grafana dashboard for your own Garmin Connect data. It copies the data into your own PostgreSQL with
+Garmin's official **Personal API**, so there is no login, no password and no MFA on the server: just an
+API key that you make yourself and that is read-only.
 
 It fetches four datasets:
 
@@ -102,7 +102,9 @@ tests/                    unit tests
 Dockerfile, docker-compose.yml, .env.example
 grafana/                  the dashboard and the provisioning files
 docs/                     screenshots and demo-data.sql (made-up data)
-.github/workflows/        CI, and the image build on a version tag
+.github/workflows/        CI, the release and the image build
+renovate.json             weekly dependency updates
+CONTRIBUTING.md           how to contribute and how a release is made
 pyproject.toml            ruff and pytest settings
 ```
 
@@ -117,7 +119,7 @@ The tests cover the pure parts (mapping Garmin's fields to columns, paging, date
 start, the token request and the retry on 429). The field names come from Garmin's Personal API
 responses; if a column stays empty for you, look in `raw` for the name Garmin used and open an issue.
 
-Pushing a version tag (`v1.0.0`) publishes the image to `ghcr.io/<owner>/garmin-personal-api-sync`.
+Releases and the image: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

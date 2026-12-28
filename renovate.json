@@ -1,0 +1,30 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "schedule:weekly",
+    "group:all"
+  ],
+  "packageRules": [
+    {
+      "description": "Patch updates merge by themselves once the checks pass",
+      "matchUpdateTypes": [
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "patch updates",
+      "automerge": true
+    },
+    {
+      "description": "A new Postgres major cannot read the old data directory; moving needs a dump and restore, so it is left to you",
+      "matchDepNames": [
+        "postgres"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    }
+  ]
+}
