@@ -1,4 +1,4 @@
-# Builds and publishes ghcr.io/<owner>/garmin-personal-api-dashboard for a release tag. release.yml
+# Builds and publishes ghcr.io/<owner>/garmin-personal-api-sync for a release tag. release.yml
 # calls it after tagging (a tag made with the workflow's own token does not start other workflows);
 # by hand, Actions → Image → Run workflow, it rebuilds a tag that already exists.
 name: Image

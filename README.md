@@ -1,8 +1,9 @@
-# garmin-personal-api-dashboard
+# garmin-personal-api-sync
 
-A Grafana dashboard for your own Garmin Connect data. It copies the data into your own PostgreSQL with
-Garmin's official **Personal API**, so there is no login, no password and no MFA on the server: just an
-API key that you make yourself and that is read-only.
+Copies your own Garmin Connect data into your own PostgreSQL, with Garmin's official **Personal API**. There
+is no login, no password and no MFA on the server: just an API key that you make yourself and that is
+read-only. The data is plain SQL tables, so you can use it with anything: `psql`, a notebook, Metabase,
+Superset. A ready-made **Grafana dashboard** is included, and it is optional.
 
 It fetches four datasets:
 
@@ -13,7 +14,7 @@ It fetches four datasets:
 | `sleep` | total, deep, light, REM and awake time, fell asleep, woke up, breathing | night |
 | `weight` | weight in kg | measurement |
 
-The dashboard shows distance, time and ascent per month, kilometres per month per year, pace, heart
+The optional Grafana dashboard shows distance, time and ascent per month, kilometres per month per year, pace, heart
 rate, VO2max, pace against heart rate, the fastest and longest activities, sleep, steps and weight.
 
 ![Overview of all activities](docs/screenshots/overview.png)

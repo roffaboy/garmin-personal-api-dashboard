@@ -1,5 +1,5 @@
 # Postgres and the sync. Add `--profile grafana` for a Grafana with the dashboard already in it.
-name: garmin-personal-api-dashboard
+name: garmin-personal-api-sync
 
 services:
   db:
