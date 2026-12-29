@@ -23,7 +23,7 @@ PR titles follow [Conventional Commits](https://www.conventionalcommits.org) (`f
 To release, open **Actions, Release, Run workflow** on GitHub. It tags `main` with the next version
 (`feat:` raises the minor, `feat!:` the major, anything else the patch; or pick one yourself), writes
 the notes from the merged PRs and publishes the image to
-`ghcr.io/roffaboy/garmin-personal-api-dashboard` with the tags `<version>`, `<major>.<minor>` and `latest`.
+`ghcr.io/roffaboy/garmin-personal-api-sync` with the tags `<version>`, `<major>.<minor>` and `latest`.
 
 [Renovate](renovate.json) opens a PR every week with new versions of the base image, the Python
 packages, the compose images and the GitHub actions; patch updates merge by themselves once the checks
